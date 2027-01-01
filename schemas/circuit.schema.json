@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/func-circuit/circuit.schema.json",
+  "title": "Function Circuit Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "name", "limits", "nodes", "edges"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1},
+    "limits": {
+      "type": "object", "required": ["max_cc", "max_nesting"],
+      "properties": {"max_cc": {"type": "integer", "minimum": 1}, "max_nesting": {"type": "integer", "minimum": 0}},
+      "additionalProperties": false
+    },
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+  },
+  "$defs": {
+    "port": {
+      "type": "object", "required": ["name", "data_type"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "data_type": {"type": "string", "minLength": 1}, "required": {"type": "boolean"}, "description": {"type": "string"}},
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object", "required": ["id", "name", "role", "file", "symbol", "cc", "max_nesting", "inputs", "outputs"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"}, "name": {"type": "string", "minLength": 1},
+        "role": {"enum": ["source", "gate", "sink", "adapter"]}, "file": {"type": "string", "minLength": 1}, "symbol": {"type": "string", "minLength": 1},
+        "cc": {"type": "integer", "minimum": 1}, "max_nesting": {"type": "integer", "minimum": 0},
+        "inputs": {"type": "array", "items": {"$ref": "#/$defs/port"}}, "outputs": {"type": "array", "items": {"$ref": "#/$defs/port"}},
+        "feedback_latch": {"type": "object", "required": ["guarded", "termination_condition"], "properties": {"guarded": {"type": "boolean"}, "termination_condition": {"type": "string", "minLength": 1}}, "additionalProperties": false}
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object", "required": ["from_node", "from_port", "to_node", "to_port", "data_type"],
+      "properties": {"from_node": {"type": "string"}, "from_port": {"type": "string"}, "to_node": {"type": "string"}, "to_port": {"type": "string"}, "data_type": {"type": "string", "minLength": 1}},
+      "additionalProperties": false
+    }
+  }
+}

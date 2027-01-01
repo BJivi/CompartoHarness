@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "func-circuit-harness"
+version = "1.0.0"
+description = "Function-level complexity and circuit manifest verification harness"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "jsonschema>=4"]
+
+[project.scripts]
+circuit-cc = "verifier.cc_python:main"
+circuit-check = "verifier.check_circuit:main"
+circuit-diagram = "visualizer.build_html:main"
+circuit-cc-cpp = "verifier.cc_cpp:main"
+circuit-cc-go = "verifier.cc_go:main"
+circuit-cc-rust = "verifier.cc_rust:main"
+
+[tool.setuptools]
+packages = ["verifier", "visualizer"]

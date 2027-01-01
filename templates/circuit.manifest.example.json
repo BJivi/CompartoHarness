@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Example adapter-gate-sink circuit",
+  "limits": {"max_cc": 4, "max_nesting": 1},
+  "nodes": [
+    {"id": "input", "name": "Read input", "role": "adapter", "file": "src/input.py", "symbol": "read_input", "cc": 1, "max_nesting": 0, "inputs": [], "outputs": [{"name": "raw", "data_type": "Text"}]},
+    {"id": "normalize", "name": "Normalize value", "role": "gate", "file": "src/normalize.py", "symbol": "normalize", "cc": 1, "max_nesting": 0, "inputs": [{"name": "raw", "data_type": "Text"}], "outputs": [{"name": "value", "data_type": "Text"}]},
+    {"id": "output", "name": "Write output", "role": "sink", "file": "src/output.py", "symbol": "write_output", "cc": 1, "max_nesting": 0, "inputs": [{"name": "value", "data_type": "Text"}], "outputs": []}
+  ],
+  "edges": [
+    {"from_node": "input", "from_port": "raw", "to_node": "normalize", "to_port": "raw", "data_type": "Text"},
+    {"from_node": "normalize", "from_port": "value", "to_node": "output", "to_port": "value", "data_type": "Text"}
+  ]
+}

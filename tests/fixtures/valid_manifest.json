@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Fixture circuit",
+  "limits": {"max_cc": 4, "max_nesting": 1},
+  "nodes": [
+    {"id": "source", "name": "Read input", "role": "source", "file": "tests/fixtures/good_circuit.py", "symbol": "read_input", "cc": 1, "max_nesting": 0, "inputs": [], "outputs": [{"name": "raw", "data_type": "Text"}]},
+    {"id": "gate", "name": "Normalize", "role": "gate", "file": "tests/fixtures/good_circuit.py", "symbol": "normalize", "cc": 1, "max_nesting": 0, "inputs": [{"name": "raw", "data_type": "Text"}], "outputs": [{"name": "value", "data_type": "Text"}]},
+    {"id": "sink", "name": "Write output", "role": "sink", "file": "tests/fixtures/good_circuit.py", "symbol": "write_output", "cc": 1, "max_nesting": 0, "inputs": [{"name": "value", "data_type": "Text"}], "outputs": []}
+  ],
+  "edges": [
+    {"from_node": "source", "from_port": "raw", "to_node": "gate", "to_port": "raw", "data_type": "Text"},
+    {"from_node": "gate", "from_port": "value", "to_node": "sink", "to_port": "value", "data_type": "Text"}
+  ]
+}
